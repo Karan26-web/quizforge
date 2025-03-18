@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Quiz Master</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+            background: linear-gradient(to right, #2c3e50, #3498db) !important;
+        }
+        .navbar-brand {
+            font-weight: 600;
+            font-size: 1.5rem;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            margin-bottom: 20px;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .stats-card {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            padding: 1.5rem;
+        }
+        .stats-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .stats-card .number {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        .stats-card .label {
+            color: #6c757d;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .chart-card {
+            padding: 1.5rem;
+            background: white;
+        }
+        .chart-card .card-title {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        .table {
+            margin-bottom: 0;
+        }
+        .table th {
+            font-weight: 600;
+            color: #2c3e50;
+            border-top: none;
+        }
+        .table td {
+            vertical-align: middle;
+        }
+        .progress {
+            height: 8px;
+            border-radius: 4px;
+        }
+        .welcome-section {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+        .welcome-section h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .welcome-section p {
+            opacity: 0.9;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('admin.dashboard') }}">
+                <i class="fas fa-graduation-cap me-2"></i>Quiz Master Admin
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin.dashboard') }}">
+                            <i class="fas fa-home me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin.manage_subjects') }}">
+                            <i class="fas fa-book me-1"></i>Subjects
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin.list_quizzes') }}">
+                            <i class="fas fa-question-circle me-1"></i>Quizzes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('admin.analytics') }}">
+                            <i class="fas fa-chart-bar me-1"></i>Analytics
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <span class="text-light me-3">
+                        <i class="fas fa-user me-1"></i>{{ current_user.username }}
+                    </span>
+                    <a href="{{ url_for('main.logout') }}" class="btn btn-danger btn-sm">
+                        <i class="fas fa-sign-out-alt me-1"></i>Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="welcome-section">
+            <h1><i class="fas fa-chart-line me-2"></i>Analytics Dashboard</h1>
+            <p>Monitor quiz performance and student engagement metrics</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card stats-card">
+                    <div class="icon text-primary">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="number">{{ total_students }}</div>
+                    <div class="label">Total Students</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card stats-card">
+                    <div class="icon text-success">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="number">{{ total_quizzes }}</div>
+                    <div class="label">Total Quizzes</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card stats-card">
+                    <div class="icon text-info">
+                        <i class="fas fa-pencil-alt"></i>
+                    </div>
+                    <div class="number">{{ total_attempts }}</div>
+                    <div class="label">Total Attempts</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card chart-card">
+                    <h5 class="card-title">
+                        <i class="fas fa-chart-bar me-2"></i>Quiz Attempts by Subject
+                    </h5>
+                    <div style="width: 600px; height: 400px;">
+                        <canvas id="attemptsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card chart-card">
+                    <h5 class="card-title">
+                        <i class="fas fa-chart-line me-2"></i>Average Scores by Subject
+                    </h5>
+                    <div style="width: 600px; height: 400px;">
+                        <canvas id="scoresChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5 class="card-title mb-4">
+                    <i class="fas fa-list-alt me-2"></i>Subject Performance Details
+                </h5>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Subject</th>
+                                <th class="text-center">Total Quizzes</th>
+                                <th class="text-center">Total Attempts</th>
+                                <th class="text-center">Average Score</th>
+                                <th>Performance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for stat in subject_stats %}
+                            <tr>
+                                <td>
+                                    <strong>{{ stat.name }}</strong>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge bg-primary">{{ stat.total_quizzes }}</span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge bg-info">{{ stat.total_attempts }}</span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge {% if stat.avg_score >= 70 %}bg-success{% elif stat.avg_score >= 40 %}bg-warning{% else %}bg-danger{% endif %}">
+                                        {{ "%.1f"|format(stat.avg_score) }}%
+                                    </span>
+                                </td>
+                                <td style="width: 30%;">
+                                    <div class="progress">
+                                        <div class="progress-bar {% if stat.avg_score >= 70 %}bg-success{% elif stat.avg_score >= 40 %}bg-warning{% else %}bg-danger{% endif %}" 
+                                             role="progressbar" 
+                                             style="width: {{ stat.avg_score }}%">
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Prepare data for charts
+        const subjects = {{ subject_stats|tojson }};
+        const labels = subjects.map(s => s.name);
+        const attempts = subjects.map(s => s.total_attempts);
+        const scores = subjects.map(s => s.avg_score);
+
+        // Chart configuration options
+        const chartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        drawBorder: false
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        };
+
+        // Attempts Chart
+        new Chart(document.getElementById('attemptsChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Number of Attempts',
+                    data: attempts,
+                    backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                    borderColor: 'rgb(54, 162, 235)',
+                    borderWidth: 1,
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                ...chartOptions,
+                scales: {
+                    ...chartOptions.scales,
+                    y: {
+                        ...chartOptions.scales.y,
+                        title: {
+                            display: true,
+                            text: 'Number of Attempts'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Scores Chart
+        new Chart(document.getElementById('scoresChart'), {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Average Score (%)',
+                    data: scores,
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    borderColor: 'rgb(75, 192, 192)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: 'rgb(75, 192, 192)',
+                    pointRadius: 4
+                }]
+            },
+            options: {
+                ...chartOptions,
+                scales: {
+                    ...chartOptions.scales,
+                    y: {
+                        ...chartOptions.scales.y,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: 'Average Score (%)'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html> 

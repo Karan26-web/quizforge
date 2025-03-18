@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Quiz Master</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+            background: linear-gradient(to right, #2c3e50, #3498db) !important;
+        }
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            margin-bottom: 20px;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .stats-card {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .stats-card .number {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 10px 0;
+        }
+        .stats-card .label {
+            color: #6c757d;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .stats-card i {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #3498db;
+        }
+        .welcome-section {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        .welcome-section h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .welcome-section p {
+            opacity: 0.9;
+            margin-bottom: 0;
+        }
+        .progress {
+            height: 25px;
+            margin: 10px 0;
+            border-radius: 15px;
+            background-color: #e9ecef;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,.1);
+        }
+        .progress-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.2);
+            transition: width .6s ease;
+            border-radius: 15px;
+        }
+        .progress-bar-success {
+            background: linear-gradient(45deg, #28a745, #20c997);
+        }
+        .progress-bar-warning {
+            background: linear-gradient(45deg, #ffc107, #fd7e14);
+            color: #212529;
+        }
+        .progress-bar-danger {
+            background: linear-gradient(45deg, #dc3545, #c82333);
+        }
+        .badge {
+            padding: 0.5em 1em;
+            font-size: 0.875rem;
+        }
+        .score-cell {
+            min-width: 200px;
+            padding: 0.5rem !important;
+        }
+        .form-no-margin {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('student.dashboard') }}">
+                <i class="fas fa-graduation-cap me-2"></i>Quiz Master
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('student.dashboard') }}">
+                            <i class="fas fa-home me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('student.list_quizzes') }}">
+                            <i class="fas fa-tasks me-1"></i>Available Quizzes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('student.view_progress') }}">
+                            <i class="fas fa-chart-line me-1"></i>My Progress
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <span class="text-light me-3">
+                        <i class="fas fa-user me-1"></i>{{ current_user.username }}
+                    </span>
+                    <a href="{{ url_for('main.logout') }}" class="btn btn-danger btn-sm">
+                        <i class="fas fa-sign-out-alt me-1"></i>Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="welcome-section">
+            <h1>Welcome, {{ current_user.full_name }}!</h1>
+            <p>Track your progress and take new quizzes from your personalized dashboard.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card stats-card">
+                    <i class="fas fa-tasks text-primary"></i>
+                    <div class="number">{{ upcoming_quizzes|length }}</div>
+                    <div class="label">Upcoming Quizzes</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card stats-card">
+                    <i class="fas fa-check-circle text-success"></i>
+                    <div class="number">{{ completed_quizzes|length }}</div>
+                    <div class="label">Completed Quizzes</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card stats-card">
+                    <i class="fas fa-star text-warning"></i>
+                    <div class="number">{{ "%.1f"|format(average_score) }}%</div>
+                    <div class="label">Average Score</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-calendar-alt me-2"></i>Upcoming Quizzes
+                        </h5>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Quiz</th>
+                                        <th>Subject</th>
+                                        <th>Start Time</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for quiz in upcoming_quizzes %}
+                                    <tr>
+                                        <td>{{ quiz.title }}</td>
+                                        <td>{{ quiz.subject.name }}</td>
+                                        <td>{{ quiz.start_time.strftime('%Y-%m-%d %H:%M') }}</td>
+                                        <td>
+                                            <form action="{{ url_for('student.start_quiz', quiz_id=quiz.id) }}" method="POST" class="form-no-margin">
+                                                {{ form.csrf_token }}
+                                                <button type="submit" class="btn btn-primary btn-sm">Start</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    {% else %}
+                                    <tr>
+                                        <td colspan="4" class="text-center">No upcoming quizzes</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-chart-bar me-2"></i>Recent Scores
+                        </h5>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Quiz</th>
+                                        <th>Score</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for score in recent_scores %}
+                                    <tr>
+                                        <td>{{ score.quiz.title }}</td>
+                                        <td class="score-cell">
+                                            <div class="progress">
+                                                {% set score_value = score.score|float if score.score is not none else 0.0 %}
+                                                <div class="progress-bar bg-{{ 'success' if score_value >= 70 else 'warning' if score_value >= 40 else 'danger' }}"
+                                                     role="progressbar"
+                                                     style="width: {{ score_value }}%"
+                                                     aria-valuenow="{{ score_value }}"
+                                                     aria-valuemin="0"
+                                                     aria-valuemax="100">
+                                                    {{ "%.1f"|format(score_value) }}%
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge {{ 'bg-success' if score_value >= 40 else 'bg-danger' }}">
+                                                {{ "Pass" if score_value >= 40 else "Fail" }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    {% else %}
+                                    <tr>
+                                        <td colspan="3" class="text-center">No quiz attempts yet</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

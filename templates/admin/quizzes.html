@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Manage Quizzes - Quiz Master</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+            background: linear-gradient(to right, #2c3e50, #3498db) !important;
+        }
+        .navbar-brand {
+            font-weight: 600;
+            font-size: 1.5rem;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .welcome-section {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+        .welcome-section h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .welcome-section p {
+            opacity: 0.9;
+            margin-bottom: 0;
+        }
+        .table {
+            margin-bottom: 0;
+        }
+        .table th {
+            font-weight: 600;
+            color: #2c3e50;
+            border-top: none;
+            white-space: nowrap;
+        }
+        .table td {
+            vertical-align: middle;
+        }
+        .quiz-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.25rem;
+        }
+        .quiz-subject {
+            font-size: 0.875rem;
+            color: #6c757d;
+        }
+        .btn-action {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .btn-action:hover {
+            transform: translateY(-2px);
+        }
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        .status-active {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status-inactive {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .quiz-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: #6c757d;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('admin.dashboard') }}">
+                <i class="fas fa-graduation-cap me-2"></i>Quiz Master Admin
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin.dashboard') }}">
+                            <i class="fas fa-home me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin.manage_subjects') }}">
+                            <i class="fas fa-book me-1"></i>Subjects
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('admin.list_quizzes') }}">
+                            <i class="fas fa-question-circle me-1"></i>Quizzes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin.analytics') }}">
+                            <i class="fas fa-chart-bar me-1"></i>Analytics
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <span class="text-light me-3">
+                        <i class="fas fa-user me-1"></i>{{ current_user.username }}
+                    </span>
+                    <a href="{{ url_for('main.logout') }}" class="btn btn-danger btn-sm">
+                        <i class="fas fa-sign-out-alt me-1"></i>Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="welcome-section">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1><i class="fas fa-list me-2"></i>Manage Quizzes</h1>
+                    <p>Create and manage your quizzes</p>
+                </div>
+                <a href="{{ url_for('admin.create_quiz') }}" class="btn btn-light btn-lg btn-action">
+                    <i class="fas fa-plus me-2"></i>Create New Quiz
+                </a>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Quiz Details</th>
+                                <th>Schedule</th>
+                                <th class="text-center">Questions</th>
+                                <th class="text-center">Status</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for quiz in quizzes %}
+                            <tr>
+                                <td style="min-width: 250px;">
+                                    <div class="quiz-title">{{ quiz.title }}</div>
+                                    <div class="quiz-subject">
+                                        <i class="fas fa-book me-1"></i>{{ quiz.subject.name }} - {{ quiz.chapter.name }}
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="quiz-info">
+                                        <i class="fas fa-calendar me-1"></i>
+                                        {{ quiz.start_time.strftime('%Y-%m-%d %H:%M') }}
+                                    </div>
+                                    <div class="quiz-info">
+                                        <i class="fas fa-clock me-1"></i>
+                                        {{ quiz.duration_minutes }} minutes
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge bg-primary rounded-pill">
+                                        {{ quiz.questions|length }}
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="status-badge {% if quiz.is_active %}status-active{% else %}status-inactive{% endif %}">
+                                        <i class="fas {% if quiz.is_active %}fa-check-circle{% else %}fa-times-circle{% endif %} me-1"></i>
+                                        {{ "Active" if quiz.is_active else "Inactive" }}
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    <div class="action-buttons">
+                                        <form action="{{ url_for('admin.edit_quiz', quiz_id=quiz.id) }}" method="GET" style="display: inline;">
+                                            <button type="submit" class="btn btn-sm btn-outline-primary btn-action">
+                                                <i class="fas fa-edit me-1"></i>Edit
+                                            </button>
+                                        </form>
+                                        
+                                        <form action="{{ url_for('admin.toggle_quiz', quiz_id=quiz.id) }}" method="POST" style="display: inline;">
+                                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                            <button type="submit" class="btn btn-sm {% if quiz.is_active %}btn-outline-warning{% else %}btn-outline-success{% endif %} btn-action"
+                                                    onclick="return confirm('Are you sure you want to change the status of this quiz?');">
+                                                <i class="fas {% if quiz.is_active %}fa-pause{% else %}fa-play{% endif %} me-1"></i>
+                                                {{ "Deactivate" if quiz.is_active else "Activate" }}
+                                            </button>
+                                        </form>
+                                        
+                                        <form action="{{ url_for('admin.delete_quiz', quiz_id=quiz.id) }}" method="POST" style="display: inline;">
+                                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger btn-action" 
+                                                    onclick="return confirm('Are you sure you want to delete the quiz \'{{ quiz.title }}\'?');">
+                                                <i class="fas fa-trash me-1"></i>Delete
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center py-4">
+                                    <div class="text-muted">
+                                        <i class="fas fa-info-circle me-2"></i>No quizzes available
+                                    </div>
+                                    <a href="{{ url_for('admin.create_quiz') }}" class="btn btn-primary btn-sm mt-2">
+                                        Create your first quiz
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 
