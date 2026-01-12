@@ -1,139 +1,434 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Quiz Master</title>
+    <title>Login - QuizForge</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
+        :root {
+            --color-primary: #667eea;
+            --color-primary-hover: #764ba2;
+            --color-primary-dark: #1e3c72;
+            --color-secondary: #2c3e50;
+            --color-success: #27ae60;
+            --color-danger: #e74c3c;
+            --color-light: #ecf0f1;
+            --color-white: #ffffff;
+            --color-dark: #2c3e50;
+            --color-gray: #95a5a6;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --radius-lg: 15px;
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --transition-normal: 0.3s ease;
+        }
+
+        * {
             margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-md);
+        }
+
         .login-container {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
-            width: 400px;
+            width: 100%;
+            max-width: 450px;
         }
+
+        .login-card {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: var(--spacing-xl);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         .login-header {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: var(--spacing-xl);
         }
-        .login-header h1 {
-            color: #333;
-            font-size: 24px;
-            margin-bottom: 5px;
+
+        .login-brand {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+            border-radius: 50%;
+            margin-bottom: var(--spacing-lg);
+            color: var(--color-white);
+            font-size: 2rem;
         }
+
+        .login-title {
+            color: var(--color-dark);
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .login-subtitle {
+            color: var(--color-gray);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: var(--spacing-lg);
         }
+
+        .form-label {
+            color: var(--color-secondary);
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            display: block;
+        }
+
         .form-control {
-            width: 100%;
-            padding: 8px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            margin-top: 5px;
+            padding: 0.75rem var(--spacing-md);
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all var(--transition-normal);
         }
-        .btn-login {
-            background-color: #1eccb5;
-            color: white;
-            width: 100%;
-            padding: 10px;
-            border: none;
-            border-radius: 5px;
+
+        .form-control:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: var(--color-gray);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
             cursor: pointer;
-            margin-top: 10px;
+            color: var(--color-gray);
+            transition: color var(--transition-normal);
+            background: none;
+            border: none;
+            padding: 0;
         }
+
+        .password-toggle:hover {
+            color: var(--color-primary);
+        }
+
+        .form-group-password {
+            position: relative;
+        }
+
+        .form-group-password .form-control {
+            padding-right: 40px;
+        }
+
+        .error-message {
+            color: var(--color-danger);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .error-message i {
+            font-size: 0.75rem;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+            border: none;
+            border-radius: 8px;
+            color: var(--color-white);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            margin-bottom: var(--spacing-lg);
+        }
+
         .btn-login:hover {
-            background-color: #18b39e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+            color: var(--color-white);
         }
-        .create-account {
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .login-divider {
+            display: flex;
+            align-items: center;
+            margin: var(--spacing-xl) 0;
+            color: var(--color-gray);
+        }
+
+        .login-divider::before,
+        .login-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e9ecef;
+        }
+
+        .login-divider span {
+            margin: 0 var(--spacing-md);
+            font-size: 0.85rem;
+        }
+
+        .login-footer {
             text-align: center;
-            margin-top: 15px;
+            margin-bottom: 0;
         }
-        .create-account a {
-            color: #1eccb5;
+
+        .login-footer p {
+            color: var(--color-gray);
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .login-footer a {
+            color: var(--color-primary);
             text-decoration: none;
+            font-weight: 600;
+            transition: color var(--transition-normal);
         }
-        .create-account a:hover {
+
+        .login-footer a:hover {
+            color: var(--color-primary-hover);
             text-decoration: underline;
         }
-        .error {
-            color: #dc3545;
-            font-size: 0.875rem;
-            margin-top: 5px;
-        }
+
         .alert {
-            padding: 10px;
-            margin-bottom: 15px;
-            border-radius: 5px;
+            border-radius: 8px;
+            border: none;
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
         }
+
         .alert-danger {
-            background-color: #f8d7da;
-            border-color: #f5c6cb;
-            color: #721c24;
+            background: #fff5f5;
+            color: var(--color-danger);
         }
+
         .alert-success {
-            background-color: #d4edda;
-            border-color: #c3e6cb;
-            color: #155724;
+            background: #f0fdf4;
+            color: var(--color-success);
+        }
+
+        .alert i {
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-white);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: var(--spacing-lg);
+            transition: all var(--transition-normal);
+            position: absolute;
+            top: var(--spacing-lg);
+            left: var(--spacing-lg);
+        }
+
+        .back-link:hover {
+            transform: translateX(-5px);
+            color: var(--color-light);
+        }
+
+        @media (max-width: 576px) {
+            .login-card {
+                padding: var(--spacing-lg);
+            }
+
+            .login-title {
+                font-size: 1.5rem;
+            }
+
+            .back-link {
+                position: static;
+                margin-bottom: var(--spacing-lg);
+                color: var(--color-primary);
+            }
+
+            .back-link:hover {
+                color: var(--color-primary-hover);
+            }
+        }
+
+        input:focus-visible {
+            outline: none;
+        }
+
+        button:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
         }
     </style>
 </head>
+
 <body>
+    <a href="{{ url_for('main.home') }}" class="back-link" aria-label="Back to home">
+        <i class="fas fa-arrow-left"></i> Back
+    </a>
+
     <div class="login-container">
-        <div class="login-header">
-            <h1>Welcome to Quiz Master</h1>
-            <p>Sign In</p>
-        </div>
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-brand">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h1 class="login-title">Welcome Back</h1>
+                <p class="login-subtitle">Sign in to your QuizForge account</p>
+            </div>
 
-        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
-                {% for category, message in messages %}
-                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
-                        {{ message }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                {% endfor %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ 'danger' if category == 'danger' else 'success' if category == 'success' else 'info' }}"
+                role="alert">
+                <i class="fas fa-{{ 'exclamation-circle' if category == 'danger' else 'check-circle' }}"></i>
+                <div>{{ message }}</div>
+            </div>
+            {% endfor %}
             {% endif %}
-        {% endwith %}
+            {% endwith %}
 
-        <form method="POST" action="{{ url_for('main.login') }}">
-            {{ form.csrf_token }}
-            
-            <div class="form-group">
-                {{ form.email(class="form-control", placeholder="Username(Email)") }}
-                {% if form.email.errors %}
-                    {% for error in form.email.errors %}
-                        <div class="error">{{ error }}</div>
-                    {% endfor %}
-                {% endif %}
+            <form method="POST" action="" novalidate>
+                {{ form.csrf_token }}
+
+                <div class="form-group">
+                    <label for="{{ form.email.id }}" class="form-label">Email Address</label>
+                    {{ form.email(class="form-control", placeholder="your.email@example.com", autocomplete="email") }}
+                    {% if form.email.errors %}
+                    <div class="error-message">
+                        <i class="fas fa-times-circle"></i>
+                        <span>{% for error in form.email.errors %}{{ error }}{% endfor %}</span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group form-group-password">
+                    <label for="{{ form.password.id }}" class="form-label">Password</label>
+                    {{ form.password(class="form-control", placeholder="Enter your password",
+                    autocomplete="current-password") }}
+                    <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    {% if form.password.errors %}
+                    <div class="error-message">
+                        <i class="fas fa-times-circle"></i>
+                        <span>{% for error in form.password.errors %}{{ error }}{% endfor %}</span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                {{ form.submit(class="btn-login") }}
+            </form>
+
+            <div class="login-divider">
+                <span>New user?</span>
             </div>
 
-            <div class="form-group">
-                {{ form.password(class="form-control", placeholder="Password") }}
-                {% if form.password.errors %}
-                    {% for error in form.password.errors %}
-                        <div class="error">{{ error }}</div>
-                    {% endfor %}
-                {% endif %}
+            <div class="login-footer">
+                <p>Don't have an account? <a href="{{ url_for('main.register') }}">Register here</a></p>
             </div>
-
-            {{ form.submit(class="btn-login", value="Login") }}
-        </form>
-
-        <div class="create-account">
-            <a href="{{ url_for('main.register') }}">Create new user?</a>
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Password visibility toggle
+        document.querySelectorAll('.password-toggle').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                const input = this.previousElementSibling;
+                const icon = this.querySelector('i');
+
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    input.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+        });
+
+        // Form validation feedback
+        const form = document.querySelector('form');
+        if (form) {
+            form.addEventListener('submit', function (e) {
+                const email = document.querySelector('input[name="email"]');
+                const password = document.querySelector('input[name="password"]');
+
+                if (!email.value.trim()) {
+                    e.preventDefault();
+                    email.classList.add('is-invalid');
+                    email.focus();
+                } else {
+                    email.classList.remove('is-invalid');
+                }
+
+                if (!password.value.trim()) {
+                    e.preventDefault();
+                    password.classList.add('is-invalid');
+                    password.focus();
+                } else {
+                    password.classList.remove('is-invalid');
+                }
+            });
+        }
+
+    </script>
+
 </body>
+
 </html>

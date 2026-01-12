@@ -89,7 +89,7 @@ def delete_subject(subject_id):
         UserProgress.query.filter_by(subject_id=subject_id).delete()
             
         # If no dependencies, proceed with deletion
-        db.session.delete(subject)
+        db.session.on.delete(subject)
         db.session.commit()
         flash(f'Subject "{subject.name}" deleted successfully!', 'success')
     except Exception as e:

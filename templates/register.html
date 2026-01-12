@@ -3,257 +3,578 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - Quiz Master</title>
+    <title>Register - QuizForge</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #1eccb5;
-            --primary-dark: #18b39e;
-            --primary-light: #34d8c3;
-            --secondary-color: #2c3e50;
-            --background-start: #ffffff;
-            --background-end: #f5f5f5;
+            --color-primary: #667eea;
+            --color-primary-hover: #764ba2;
+            --color-primary-dark: #1e3c72;
+            --color-secondary: #2c3e50;
+            --color-success: #27ae60;
+            --color-danger: #e74c3c;
+            --color-light: #ecf0f1;
+            --color-white: #ffffff;
+            --color-dark: #2c3e50;
+            --color-gray: #95a5a6;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --radius-lg: 15px;
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --transition-normal: 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            background: linear-gradient(135deg, var(--background-start) 0%, var(--background-end) 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 2rem 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: var(--spacing-md) var(--spacing-md) 2rem;
         }
 
         .register-container {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            padding: 2.5rem;
             width: 100%;
-            max-width: 600px;
-            margin: 1rem;
+            max-width: 550px;
+        }
+
+        .register-card {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: var(--spacing-xl);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .register-header {
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: var(--spacing-xl);
         }
 
-        .register-header h2 {
-            color: var(--secondary-color);
-            font-weight: 600;
+        .register-brand {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+            border-radius: 50%;
+            margin-bottom: var(--spacing-lg);
+            color: var(--color-white);
             font-size: 2rem;
-            margin-bottom: 0.5rem;
         }
 
-        .register-header p {
-            color: #6c757d;
-            font-size: 1rem;
+        .register-title {
+            color: var(--color-dark);
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .register-subtitle {
+            color: var(--color-gray);
+            font-size: 0.95rem;
+            margin: 0;
         }
 
         .form-group {
-            margin-bottom: 1.5rem;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+        }
+
+        .form-row .form-group {
+            margin-bottom: 0;
         }
 
         .form-label {
-            font-weight: 500;
-            color: var(--secondary-color);
-            margin-bottom: 0.5rem;
-        }
-
-        .form-control {
-            border: 2px solid #e9ecef;
-            border-radius: 10px;
-            padding: 0.75rem 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .form-control:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 0.2rem rgba(30, 204, 181, 0.25);
-        }
-
-        .error {
-            color: #dc3545;
-            font-size: 0.875rem;
-            margin-top: 0.25rem;
-        }
-
-        .submit-button {
-            background: var(--primary-color);
-            border: none;
-            border-radius: 10px;
-            color: white;
+            color: var(--color-secondary);
             font-weight: 600;
-            padding: 1rem;
-            width: 100%;
-            margin-top: 1rem;
-            transition: all 0.3s ease;
+            margin-bottom: var(--spacing-sm);
+            display: block;
+            font-size: 0.9rem;
         }
 
-        .submit-button:hover {
+        .form-control,
+        .form-select {
+            padding: 0.65rem var(--spacing-md);
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all var(--transition-normal);
+            width: 100%;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: var(--color-gray);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--color-gray);
+            transition: color var(--transition-normal);
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .password-toggle:hover {
+            color: var(--color-primary);
+        }
+
+        .form-group-password {
+            position: relative;
+        }
+
+        .form-group-password .form-control {
+            padding-right: 40px;
+        }
+
+        .password-strength {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .strength-bar {
+            height: 4px;
+            background: #e9ecef;
+            border-radius: 2px;
+            overflow: hidden;
+            flex: 1;
+        }
+
+        .strength-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--color-danger);
+            transition: all var(--transition-normal);
+        }
+
+        .strength-bar-fill.weak {
+            width: 33%;
+            background: var(--color-danger);
+        }
+
+        .strength-bar-fill.medium {
+            width: 66%;
+            background: var(--color-warning);
+        }
+
+        .strength-bar-fill.strong {
+            width: 100%;
+            background: var(--color-success);
+        }
+
+        .error-message {
+            color: var(--color-danger);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .error-message i {
+            font-size: 0.75rem;
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+            border: none;
+            border-radius: 8px;
+            color: var(--color-white);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .btn-register:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(30, 204, 181, 0.3);
-            background: var(--primary-dark);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+            color: var(--color-white);
+        }
+
+        .btn-register:active {
+            transform: translateY(0);
+        }
+
+        .btn-register:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .register-divider {
+            display: flex;
+            align-items: center;
+            margin: var(--spacing-lg) 0;
+            color: var(--color-gray);
+        }
+
+        .register-divider::before,
+        .register-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e9ecef;
+        }
+
+        .register-divider span {
+            margin: 0 var(--spacing-md);
+            font-size: 0.85rem;
+        }
+
+        .register-footer {
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        .register-footer p {
+            color: var(--color-gray);
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .register-footer a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color var(--transition-normal);
+        }
+
+        .register-footer a:hover {
+            color: var(--color-primary-hover);
+            text-decoration: underline;
         }
 
         .alert {
-            border-radius: 10px;
-            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            border: none;
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
         }
 
-        .login-link {
-            text-align: center;
-            margin-top: 1.5rem;
-            color: var(--secondary-color);
+        .alert-danger {
+            background: #fff5f5;
+            color: var(--color-danger);
         }
 
-        .login-link a {
-            color: var(--primary-color);
+        .alert-success {
+            background: #f0fdf4;
+            color: var(--color-success);
+        }
+
+        .alert i {
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-white);
             text-decoration: none;
-            font-weight: 500;
-        }
-
-        .login-link a:hover {
-            text-decoration: underline;
-            color: var(--primary-dark);
-        }
-
-        .input-group {
-            position: relative;
-            margin-bottom: 1.5rem;
-        }
-
-        .input-group i {
+            font-weight: 600;
+            margin-bottom: var(--spacing-lg);
+            transition: all var(--transition-normal);
             position: absolute;
-            left: 1rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--secondary-color);
+            top: var(--spacing-lg);
+            left: var(--spacing-lg);
         }
 
-        .input-group .form-control {
-            padding-left: 2.5rem;
+        .back-link:hover {
+            transform: translateX(-5px);
+            color: var(--color-light);
         }
 
-        .brand-logo {
-            text-align: center;
-            margin-bottom: 2rem;
+        @media (max-width: 576px) {
+            .register-card {
+                padding: var(--spacing-lg);
+            }
+
+            .register-title {
+                font-size: 1.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .back-link {
+                position: static;
+                margin-bottom: var(--spacing-lg);
+                color: var(--color-primary);
+            }
+
+            .back-link:hover {
+                color: var(--color-primary-hover);
+            }
         }
 
-        .brand-logo i {
-            font-size: 3rem;
-            color: var(--primary-color);
-            margin-bottom: 1rem;
+        input:focus-visible,
+        select:focus-visible {
+            outline: none;
+        }
+
+        button:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
         }
     </style>
 </head>
 <body>
+    <a href="{{ url_for('main.home') }}" class="back-link" aria-label="Back to home">
+        <i class="fas fa-arrow-left"></i> Back
+    </a>
+
     <div class="register-container">
-        <div class="brand-logo">
-            <i class="fas fa-graduation-cap"></i>
-            <h2>Quiz Master</h2>
-        </div>
+        <div class="register-card">
+            <div class="register-header">
+                <div class="register-brand">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h1 class="register-title">Join QuizForge</h1>
+                <p class="register-subtitle">Create your account and start learning today</p>
+            </div>
 
-        <div class="register-header">
-            <h2>Create Account</h2>
-            <p>Join our community of learners today!</p>
-        </div>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ 'danger' if category == 'danger' else 'success' if category == 'success' else 'info' }}" role="alert">
+                            <i class="fas fa-{{ 'exclamation-circle' if category == 'danger' else 'check-circle' }}"></i>
+                            <div>{{ message }}</div>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
 
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
-                        {{ message }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            <form method="POST" action="" novalidate>
+                {{ form.csrf_token }}
+
+                <!-- Name and Email Row -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.full_name.id }}" class="form-label">Full Name</label>
+                        {{ form.full_name(class="form-control", placeholder="John Doe") }}
+                        {% if form.full_name.errors %}
+                            <div class="error-message">
+                                <i class="fas fa-times-circle"></i>
+                                <span>{% for error in form.full_name.errors %}{{ error }}{% endfor %}</span>
+                            </div>
+                        {% endif %}
                     </div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
 
-        <form action="{{ url_for('main.register') }}" method="POST">
-            {{ form.hidden_tag() }}
-            
-            <div class="input-group">
-                <i class="fas fa-user"></i>
-                {{ form.username(class="form-control", placeholder="Enter your username") }}
-                {% if form.username.errors %}
-                    {% for error in form.username.errors %}
-                        <div class="error">{{ error }}</div>
-                    {% endfor %}
-                {% endif %}
+                    <div class="form-group">
+                        <label for="{{ form.username.id }}" class="form-label">Username</label>
+                        {{ form.username(class="form-control", placeholder="johndoe") }}
+                        {% if form.username.errors %}
+                            <div class="error-message">
+                                <i class="fas fa-times-circle"></i>
+                                <span>{% for error in form.username.errors %}{{ error }}{% endfor %}</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="{{ form.email.id }}" class="form-label">Email Address</label>
+                    {{ form.email(class="form-control", placeholder="your.email@example.com", autocomplete="email") }}
+                    {% if form.email.errors %}
+                        <div class="error-message">
+                            <i class="fas fa-times-circle"></i>
+                            <span>{% for error in form.email.errors %}{{ error }}{% endfor %}</span>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Date of Birth and Qualification Row -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.dob.id }}" class="form-label">Date of Birth</label>
+                        {{ form.dob(class="form-control", type="date") }}
+                        {% if form.dob.errors %}
+                            <div class="error-message">
+                                <i class="fas fa-times-circle"></i>
+                                <span>{% for error in form.dob.errors %}{{ error }}{% endfor %}</span>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.qualification.id }}" class="form-label">Qualification</label>
+                        {{ form.qualification(class="form-control", placeholder="e.g., Bachelor's") }}
+                        {% if form.qualification.errors %}
+                            <div class="error-message">
+                                <i class="fas fa-times-circle"></i>
+                                <span>{% for error in form.qualification.errors %}{{ error }}{% endfor %}</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group form-group-password">
+                    <label for="{{ form.password.id }}" class="form-label">Password</label>
+                    {{ form.password(class="form-control", placeholder="Create a strong password", autocomplete="new-password") }}
+                    <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <div class="strength-bar-fill"></div>
+                        </div>
+                        <span id="strength-text">Weak</span>
+                    </div>
+                    {% if form.password.errors %}
+                        <div class="error-message">
+                            <i class="fas fa-times-circle"></i>
+                            <span>{% for error in form.password.errors %}{{ error }}{% endfor %}</span>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="form-group form-group-password">
+                    <label for="{{ form.confirm_password.id }}" class="form-label">Confirm Password</label>
+                    {{ form.confirm_password(class="form-control", placeholder="Confirm your password", autocomplete="new-password") }}
+                    <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    {% if form.confirm_password.errors %}
+                        <div class="error-message">
+                            <i class="fas fa-times-circle"></i>
+                            <span>{% for error in form.confirm_password.errors %}{{ error }}{% endfor %}</span>
+                        </div>
+                    {% endif %}
+                </div>
+
+                {{ form.submit(class="btn-register") }}
+            </form>
+
+            <div class="register-divider">
+                <span>Already a member?</span>
             </div>
 
-            <div class="input-group">
-                <i class="fas fa-user-circle"></i>
-                {{ form.full_name(class="form-control", placeholder="Enter your full name") }}
-                {% if form.full_name.errors %}
-                    {% for error in form.full_name.errors %}
-                        <div class="error">{{ error }}</div>
-                    {% endfor %}
-                {% endif %}
+            <div class="register-footer">
+                <p>Have an account? <a href="{{ url_for('main.login') }}">Login here</a></p>
             </div>
-
-            <div class="input-group">
-                <i class="fas fa-envelope"></i>
-                {{ form.email(class="form-control", placeholder="Enter your email") }}
-                {% if form.email.errors %}
-                    {% for error in form.email.errors %}
-                        <div class="error">{{ error }}</div>
-                    {% endfor %}
-                {% endif %}
-            </div>
-
-            <div class="input-group">
-                <i class="fas fa-graduation-cap"></i>
-                {{ form.qualification(class="form-control", placeholder="Enter your qualification") }}
-                {% if form.qualification.errors %}
-                    {% for error in form.qualification.errors %}
-                        <div class="error">{{ error }}</div>
-                    {% endfor %}
-                {% endif %}
-            </div>
-
-            <div class="input-group">
-                <i class="fas fa-calendar"></i>
-                {{ form.dob(class="form-control", type="date") }}
-                {% if form.dob.errors %}
-                    {% for error in form.dob.errors %}
-                        <div class="error">{{ error }}</div>
-                    {% endfor %}
-                {% endif %}
-            </div>
-
-            <div class="input-group">
-                <i class="fas fa-lock"></i>
-                {{ form.password(class="form-control", placeholder="Enter your password") }}
-                {% if form.password.errors %}
-                    {% for error in form.password.errors %}
-                        <div class="error">{{ error }}</div>
-                    {% endfor %}
-                {% endif %}
-            </div>
-
-            <div class="input-group">
-                <i class="fas fa-lock"></i>
-                {{ form.confirm_password(class="form-control", placeholder="Confirm your password") }}
-                {% if form.confirm_password.errors %}
-                    {% for error in form.confirm_password.errors %}
-                        <div class="error">{{ error }}</div>
-                    {% endfor %}
-                {% endif %}
-            </div>
-
-            {{ form.submit(class="submit-button") }}
-        </form>
-
-        <div class="login-link">
-            <p>Already have an account? <a href="{{ url_for('main.login') }}">Login here</a></p>
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Password visibility toggle
+        document.querySelectorAll('.password-toggle').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const input = this.previousElementSibling;
+                const icon = this.querySelector('i');
+
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    input.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+        });
+
+        // Password strength checker
+        const passwordInput = document.querySelector('input[name="password"]');
+        if (passwordInput) {
+            passwordInput.addEventListener('input', function() {
+                const strength = checkPasswordStrength(this.value);
+                const strengthText = document.getElementById('strength-text');
+                const strengthBar = document.querySelector('.strength-bar-fill');
+
+                strengthBar.className = 'strength-bar-fill ' + strength;
+                strengthText.textContent = strength.charAt(0).toUpperCase() + strength.slice(1);
+            });
+        }
+
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (password.match(/[a-z]/)) strength++;
+            if (password.match(/[A-Z]/)) strength++;
+            if (password.match(/[0-9]/)) strength++;
+            if (password.match(/[^a-zA-Z0-9]/)) strength++;
+
+            if (strength < 2) return 'weak';
+            if (strength < 4) return 'medium';
+            return 'strong';
+        }
+
+        // Form validation
+        const form = document.querySelector('form');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                const password = document.querySelector('input[name="password"]');
+                const confirmPassword = document.querySelector('input[name="confirm_password"]');
+
+                if (password.value !== confirmPassword.value) {
+                    e.preventDefault();
+                    confirmPassword.classList.add('is-invalid');
+                    confirmPassword.focus();
+                } else {
+                    confirmPassword.classList.remove('is-invalid');
+                }
+            });
+        }
+    </script>
 </body>
 </html>

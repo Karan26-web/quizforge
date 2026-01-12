@@ -202,7 +202,7 @@
                     </h3>
                     <div class="mb-3">
                         <label for="subject_id" class="form-label">Subject</label>
-                        {{ form.subject_id(class="form-control") }}
+                        {{ form.subject_id(class="form-control", onchange="this.form.submit()") }}
                     </div>
                     
                     <div class="mb-3">
@@ -286,29 +286,6 @@
             `;
         }
 
-        // Function to load chapters for a subject
-        function loadChapters(subjectId) {
-            $.ajax({
-                url: /admin/get_chapters/${subjectId},
-                type: 'GET',
-                headers: {
-                    'X-CSRFToken': $('input[name="csrf_token"]').val()
-                },
-                success: function(chapters) {
-                    const chapterSelect = $('#chapter_id');
-                    chapterSelect.empty();
-                    chapterSelect.append('<option value="">Select Chapter</option>');
-                    chapters.forEach(function(chapter) {
-                        chapterSelect.append(<option value="${chapter.id}">${chapter.name}</option>);
-                    });
-                },
-                error: function(xhr, status, error) {
-                    console.error("Error loading chapters:", error);
-                    alert("Error loading chapters. Please try again.");
-                }
-            });
-        }
-
         $(document).ready(function() {
             let questionCount = 0;
 
@@ -322,7 +299,7 @@
                 for (let i = 0; i < 4; i++) {
                     const optionHtml = getOptionTemplate(questionCount, i);
                     questionBlock.find('.options-container').append(optionHtml);
-                    questionBlock.find('.correct-option-select').append(<option value="${i}">Option ${i + 1}</option>);
+                    questionBlock.find('.correct-option-select').append(`<option value="${i}">Option ${i + 1}</option>`);
                 }
                 
                 questionCount++;
@@ -337,7 +314,7 @@
             // Update question numbers
             function updateQuestionNumbers() {
                 $('.question-block').each(function(index) {
-                    $(this).find('label:first').text(Question ${index + 1});
+                    $(this).find('label:first').text(`Question ${index + 1}`);
                 });
             }
 
@@ -359,21 +336,20 @@
                     e.preventDefault();
                 }
             });
+        });
 
-            // Update chapter dropdown when subject changes
-            $('#subject_id').change(function() {
-                const subjectId = $(this).val();
-                if (subjectId) {
-                    loadChapters(subjectId);
-                }
+        // Update chapter dropdown when subject changes
+        $('#subject_id').change(function() {
+            const subjectId = $(this).val();
+            $.get(`/admin/get_chapters/${subjectId}`, function(chapters) {
+                const chapterSelect = $('#chapter_id');
+                chapterSelect.empty();
+                chapterSelect.append('<option value="">Select Chapter</option>');
+                chapters.forEach(function(chapter) {
+                    chapterSelect.append(`<option value="${chapter.id}">${chapter.name}</option>`);
+                });
             });
-
-            // Load chapters if subject is already selected on page load
-            const selectedSubjectId = $('#subject_id').val();
-            if (selectedSubjectId) {
-                loadChapters(selectedSubjectId);
-            }
         });
     </script>
 </body>
-</html>
+</html> 

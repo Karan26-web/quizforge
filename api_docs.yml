@@ -1,0 +1,132 @@
+
+info:
+  title: Quiz Master API
+  description: API documentation for the Quiz Master application.
+  version: 1.0.0
+
+paths:
+  /dashboard:
+    get:
+      summary: Get dashboard data
+      responses:
+        '200':
+          description: Dashboard data retrieved successfully
+
+  /subjects:
+    get:
+      summary: Get all subjects
+      responses:
+        '200':
+          description: List of subjects
+
+  /subjects/{subject_id}/delete:
+    delete:
+      summary: Delete a subject
+      parameters:
+        - name: subject_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Subject deleted successfully
+
+  /chapters/{subject_id}:
+    get:
+      summary: Get chapters for a subject
+      parameters:
+        - name: subject_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: List of chapters
+
+  /chapters/{chapter_id}/delete:
+    delete:
+      summary: Delete a chapter
+      parameters:
+        - name: chapter_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Chapter deleted successfully
+
+  /create-quiz:
+    post:
+      summary: Create a new quiz
+      responses:
+        '201':
+          description: Quiz created successfully
+
+  /get_chapters/{subject_id}:
+    get:
+      summary: Get chapters for a given subject
+      parameters:
+        - name: subject_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Chapters retrieved successfully
+
+  /quizzes:
+    get:
+      summary: Get all quizzes
+      responses:
+        '200':
+          description: List of quizzes
+
+  /quizzes/{quiz_id}/toggle:
+    post:
+      summary: Toggle quiz activation status
+      parameters:
+        - name: quiz_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Quiz status toggled
+
+  /quizzes/{quiz_id}/delete:
+    delete:
+      summary: Delete a quiz
+      parameters:
+        - name: quiz_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Quiz deleted successfully
+
+  /quizzes/{quiz_id}/edit:
+    put:
+      summary: Edit an existing quiz
+      parameters:
+        - name: quiz_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Quiz updated successfully
+
+  /analytics:
+    get:
+      summary: Get analytics data
+      responses:
+        '200':
+          description: Analytics data retrieved successfully

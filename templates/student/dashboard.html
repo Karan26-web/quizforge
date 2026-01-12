@@ -3,103 +3,462 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Dashboard - Quiz Master</title>
+    <title>Student Dashboard - Quiz Forge</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            background-color: #f8f9fa;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
         }
+
         .navbar {
-            box-shadow: 0 2px 4px rgba(0,0,0,.1);
-            background: linear-gradient(to right, #2c3e50, #3498db) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%) !important;
+            padding: 1rem 0;
         }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-brand i {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .nav-link {
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #fff;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+        }
+
+        /* Alert Styling */
+        .alert {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.4s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .welcome-section::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: 5%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+        }
+
+        .welcome-section h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-section p {
+            opacity: 0.95;
+            margin-bottom: 0;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Stats Cards */
+        .stats-card {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .stats-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stats-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .stats-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .stats-card:nth-child(1) i {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .stats-card:nth-child(2) i {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .stats-card:nth-child(3) i {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .stats-card:hover i {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .stats-card .number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 1rem 0 0.5rem 0;
+        }
+
+        .stats-card .label {
+            color: #7c8aa8;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        /* Cards */
         .card {
             border: none;
-            border-radius: 10px;
-            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease;
-            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+            background: white;
         }
+
         .card:hover {
-            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+            transform: translateY(-3px);
         }
-        .stats-card {
-            background: linear-gradient(135deg, #ffffff, #f8f9fa);
-            padding: 1.5rem;
-            text-align: center;
+
+        .card-body {
+            padding: 2rem;
         }
-        .stats-card .number {
-            font-size: 2.5rem;
-            font-weight: 600;
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
             color: #2c3e50;
-            margin: 10px 0;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
         }
-        .stats-card .label {
-            color: #6c757d;
-            font-size: 1rem;
+
+        .card-title i {
+            color: #667eea;
+            font-size: 1.3rem;
+        }
+
+        /* Table Styling */
+        .table {
+            margin: 0;
+            border-collapse: collapse;
+        }
+
+        .table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .table thead th {
+            border: none;
+            padding: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .table tbody tr {
+            border-bottom: 1px solid #e8eef5;
+            transition: all 0.3s ease;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f8f9ff;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+        }
+
+        .table tbody td {
+            padding: 1.2rem 1rem;
+            vertical-align: middle;
+            color: #555;
             font-weight: 500;
         }
-        .stats-card i {
-            font-size: 2rem;
-            margin-bottom: 15px;
-            color: #3498db;
-        }
-        .welcome-section {
-            background: linear-gradient(135deg, #3498db, #2980b9);
-            color: white;
-            padding: 2rem;
-            border-radius: 10px;
-            margin-bottom: 2rem;
-        }
-        .welcome-section h1 {
-            font-size: 2rem;
+
+        .table tbody td:first-child {
             font-weight: 600;
-            margin-bottom: 0.5rem;
+            color: #2c3e50;
         }
-        .welcome-section p {
-            opacity: 0.9;
-            margin-bottom: 0;
-        }
+
+        /* Progress Bar */
         .progress {
-            height: 25px;
-            margin: 10px 0;
-            border-radius: 15px;
-            background-color: #e9ecef;
-            box-shadow: inset 0 1px 2px rgba(0,0,0,.1);
+            height: 28px;
+            margin: 0;
+            border-radius: 12px;
+            background-color: #e8eef5;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
         }
+
         .progress-bar {
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-weight: 600;
-            font-size: 0.9rem;
-            text-shadow: 1px 1px 1px rgba(0,0,0,0.2);
-            transition: width .6s ease;
-            border-radius: 15px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            transition: width 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+            border-radius: 12px;
         }
+
         .progress-bar-success {
-            background: linear-gradient(45deg, #28a745, #20c997);
+            background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%);
         }
+
         .progress-bar-warning {
-            background: linear-gradient(45deg, #ffc107, #fd7e14);
-            color: #212529;
+            background: linear-gradient(90deg, #fa709a 0%, #fee140 100%);
         }
+
         .progress-bar-danger {
-            background: linear-gradient(45deg, #dc3545, #c82333);
+            background: linear-gradient(90deg, #eb3349 0%, #f45c43 100%);
         }
+
+        /* Badge */
         .badge {
-            padding: 0.5em 1em;
-            font-size: 0.875rem;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
-        .score-cell {
-            min-width: 200px;
-            padding: 0.5rem !important;
+
+        .badge-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white !important;
         }
+
+        .badge-danger {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white !important;
+        }
+
+        /* Button */
+        .btn {
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+            color: white;
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+        }
+
         .form-no-margin {
             margin: 0;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .welcome-section {
+                padding: 1.5rem;
+            }
+
+            .welcome-section h1 {
+                font-size: 1.5rem;
+            }
+
+            .stats-card {
+                padding: 1.5rem 1rem;
+            }
+
+            .stats-card i {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+
+            .stats-card .number {
+                font-size: 2rem;
+            }
+
+            .card-body {
+                padding: 1.5rem;
+            }
+
+            .table thead th,
+            .table tbody td {
+                padding: 0.75rem;
+                font-size: 0.9rem;
+            }
+
+            .table-responsive {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .welcome-section h1 {
+                font-size: 1.3rem;
+            }
+
+            .welcome-section p {
+                font-size: 0.95rem;
+            }
+
+            .row.g-4 {
+                gap: 1rem !important;
+            }
+
+            .stats-card .number {
+                font-size: 1.8rem;
+            }
+
+            .stats-card .label {
+                font-size: 0.85rem;
+            }
         }
     </style>
 </head>
@@ -107,7 +466,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container">
             <a class="navbar-brand" href="{{ url_for('student.dashboard') }}">
-                <i class="fas fa-graduation-cap me-2"></i>Quiz Master
+                <i class="fas fa-graduation-cap me-2"></i>Quiz Forge
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -132,7 +491,7 @@
                 </ul>
                 <div class="d-flex align-items-center">
                     <span class="text-light me-3">
-                        <i class="fas fa-user me-1"></i>{{ current_user.username }}
+                        <i class="fas fa-user-circle me-1"></i>{{ current_user.username }}
                     </span>
                     <a href="{{ url_for('main.logout') }}" class="btn btn-danger btn-sm">
                         <i class="fas fa-sign-out-alt me-1"></i>Logout
@@ -142,12 +501,12 @@
         </div>
     </nav>
 
-    <div class="container mt-4">
+    <div class="container mt-5">
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 {% for category, message in messages %}
                     <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
-                        {{ message }}
+                        <i class="fas fa-info-circle me-2"></i>{{ message }}
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 {% endfor %}
@@ -155,40 +514,40 @@
         {% endwith %}
 
         <div class="welcome-section">
-            <h1>Welcome, {{ current_user.full_name }}!</h1>
+            <h1>Welcome back, {{ current_user.full_name }}! 👋</h1>
             <p>Track your progress and take new quizzes from your personalized dashboard.</p>
         </div>
 
-        <div class="row g-4">
+        <div class="row g-4 mb-4">
             <div class="col-md-4">
                 <div class="card stats-card">
-                    <i class="fas fa-tasks text-primary"></i>
+                    <i class="fas fa-list-check"></i>
                     <div class="number">{{ upcoming_quizzes|length }}</div>
-                    <div class="label">Upcoming Quizzes</div>
+                    <p class="label">Upcoming Quizzes</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="card stats-card">
-                    <i class="fas fa-check-circle text-success"></i>
+                    <i class="fas fa-trophy"></i>
                     <div class="number">{{ completed_quizzes|length }}</div>
-                    <div class="label">Completed Quizzes</div>
+                    <p class="label">Completed Quizzes</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="card stats-card">
-                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star"></i>
                     <div class="number">{{ "%.1f"|format(average_score) }}%</div>
-                    <div class="label">Average Score</div>
+                    <p class="label">Average Score</p>
                 </div>
             </div>
         </div>
 
-        <div class="row mt-4">
-            <div class="col-md-6">
+        <div class="row">
+            <div class="col-lg-6">
                 <div class="card">
                     <div class="card-body">
                         <h5 class="card-title">
-                            <i class="fas fa-calendar-alt me-2"></i>Upcoming Quizzes
+                            <i class="fas fa-calendar-alt"></i>Upcoming Quizzes
                         </h5>
                         <div class="table-responsive">
                             <table class="table">
@@ -205,17 +564,22 @@
                                     <tr>
                                         <td>{{ quiz.title }}</td>
                                         <td>{{ quiz.subject.name }}</td>
-                                        <td>{{ quiz.start_time.strftime('%Y-%m-%d %H:%M') }}</td>
+                                        <td>{{ quiz.start_time.strftime('%b %d, %Y') }}</td>
                                         <td>
                                             <form action="{{ url_for('student.start_quiz', quiz_id=quiz.id) }}" method="POST" class="form-no-margin">
                                                 {{ form.csrf_token }}
-                                                <button type="submit" class="btn btn-primary btn-sm">Start</button>
+                                                <button type="submit" class="btn btn-primary btn-sm">
+                                                    <i class="fas fa-play me-1"></i>Start
+                                                </button>
                                             </form>
                                         </td>
                                     </tr>
                                     {% else %}
                                     <tr>
-                                        <td colspan="4" class="text-center">No upcoming quizzes</td>
+                                        <td colspan="4" class="empty-state">
+                                            <i class="fas fa-inbox"></i>
+                                            <p>No upcoming quizzes</p>
+                                        </td>
                                     </tr>
                                     {% endfor %}
                                 </tbody>
@@ -225,11 +589,11 @@
                 </div>
             </div>
 
-            <div class="col-md-6">
+            <div class="col-lg-6">
                 <div class="card">
                     <div class="card-body">
                         <h5 class="card-title">
-                            <i class="fas fa-chart-bar me-2"></i>Recent Scores
+                            <i class="fas fa-chart-bar"></i>Recent Performance
                         </h5>
                         <div class="table-responsive">
                             <table class="table">
@@ -258,14 +622,17 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <span class="badge {{ 'bg-success' if score_value >= 40 else 'bg-danger' }}">
-                                                {{ "Pass" if score_value >= 40 else "Fail" }}
+                                            <span class="badge {{ 'badge-success' if score_value >= 40 else 'badge-danger' }}">
+                                                {% if score_value >= 70 %}Excellent{% elif score_value >= 40 %}Pass{% else %}Fail{% endif %}
                                             </span>
                                         </td>
                                     </tr>
                                     {% else %}
                                     <tr>
-                                        <td colspan="3" class="text-center">No quiz attempts yet</td>
+                                        <td colspan="3" class="empty-state">
+                                            <i class="fas fa-chart-area"></i>
+                                            <p>No quiz attempts yet</p>
+                                        </td>
                                     </tr>
                                     {% endfor %}
                                 </tbody>
@@ -279,4 +646,4 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
-</html> 
+</html>

@@ -1,3 +1,9 @@
-venv/
 __pycache__/
+*.pyc
 .env
+.env.local
+instance/
+migrations/__pycache__/
+.DS_Store
+.vscode/
+.idea/
